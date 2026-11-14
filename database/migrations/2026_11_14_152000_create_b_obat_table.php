@@ -19,7 +19,7 @@ return new class extends Migration
             $table->unsignedInteger('jumlah_masuk');
             $table->unsignedInteger('stok_sisa');
             $table->string('no_faktur')->nullable();
-            $table->foreignId('dicatat_oleh')->nullable()->contsrained('users', 'id_user')->nullOnDelete();
+            $table->foreignId('dicatat_oleh')->nullable()->constrained('users', 'id_user')->nullOnDelete();
             $table->timestamps();
 
             $table->index(['id_obat', 'tgl_kadaluarsa']);
