@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('nama');
             $table->string('username')->unique();
             $table->string('password');
-            $table->srting('role');
+            $table->string('role');
             $table->unsignedBigInteger('id_poli')->nullable();
             $table->boolean('is_active')->default(true);
             $table->timestamps();

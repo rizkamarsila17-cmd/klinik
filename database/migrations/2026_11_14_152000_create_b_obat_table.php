@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('b_obat', function (Blueprint $table) {
             $table->id('id_batch');
             $table->foreignId('id_obat')->constrained('obat', 'id_obat')->cascadeOnDelete();
-            $table->string('no_batch')-unique();
+            $table->string('no_batch')->unique();
             $table->date('tgl_kadaluarsa');
             $table->unsignedInteger('jumlah_masuk');
             $table->unsignedInteger('stok_sisa');

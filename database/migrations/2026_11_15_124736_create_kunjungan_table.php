@@ -15,12 +15,12 @@ return new class extends Migration
             $table->id('id_kunjungan');
             $table->foreignId('id_pasien')->constrained('pasien', 'id_pasien');
             $table->foreignId('id_poli')->constrained('poli', 'id_poli');
-            $table->foreignId('id_dokter')->constrained('userd', 'id_user')->nullOnDelete();
+            $table->foreignId('id_dokter')->nullable()->constrained('users', 'id_user')->nullOnDelete();
             $table->date('tanggal');
             $table->unsignedInteger('no_urut');
             $table->string('no_antrian');
             $table->string('jenis_pasien');
-            $table->string(status)->default('menunggu');
+            $table->string('status')->default('menunggu');
             $table->text('diagnosis')->nullable();
             $table->unsignedInteger('biaya_konsultasi')->default(0);
             $table->timestamps();

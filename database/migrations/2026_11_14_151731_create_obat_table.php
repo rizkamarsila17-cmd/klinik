@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('kode')->unique();
             $table->string('nama');
             $table->string('satuan');
-            $table->insignedInteger('haraga_jual')->nullable();
+            $table->unsignedInteger('harga_jual')->nullable();
             $table->timestamps();
         });
     }
