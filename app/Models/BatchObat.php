@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
-class bobat extends Model
+class BatchObat extends Model
 {
     protected $table = 'b_obat';
     protected $primaryKey = 'id_batch';

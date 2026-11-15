@@ -4,7 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-class kunjungan extends Model
+class Kunjungan extends Model
 {
     protected $table = 'kunjungan';
     protected $primaryKey = 'id_kunjungan';

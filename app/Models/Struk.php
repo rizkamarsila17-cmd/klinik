@@ -4,7 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-class struk extends Model
+class Struk extends Model
 {
     protected $table = 'struk';
     protected $primaryKey = 'id_struk';

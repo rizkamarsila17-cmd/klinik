@@ -4,7 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-class resepitemb extends Model
+class ResepItemBatch extends Model
 {
     protected $table = 'resep_itemb';
     protected $primaryKey = 'id_resepitem_b';

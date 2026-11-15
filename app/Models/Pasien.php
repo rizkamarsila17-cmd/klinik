@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Laravel\Sanctum\HasApiTokens;
 
-class pasien extends Authenticatable
+class Pasien extends Authenticatable
 {
     protected $table = 'pasien';
     protected $primaryKey = 'id_pasien';

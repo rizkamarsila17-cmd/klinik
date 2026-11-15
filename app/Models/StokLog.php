@@ -4,7 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-class stoklog extends Model
+class StokLog extends Model
 {
     protected $table = 'stok_log';
     protected $primaryKey = 'id_stok_log';
