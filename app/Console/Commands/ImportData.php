@@ -7,6 +7,8 @@ use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use App\Models\Obat;
 use App\Models\BatchObat;
+use App\Models\Pasien;
+use Carbon\Carbon;
 
 #[Signature('app:import-data')]
 #[Description('')]
@@ -25,12 +27,20 @@ class ImportData extends Command
         'no_batch' => 'no_batch',
         'tgl_kadaluarsa' => 'tgl_kadaluarsa',
         'jumlah' => 'jumlah',
-];
+    ];
+
+    private array $KolomPasien = [
+        'nik' => 'nik',
+        'nama' => 'nama',
+        'tgl_lahir' => 'tgl_lahir',
+        'jenis_pasien' => 'jenis_pasien',
+    ];
 
     public function handle()
     {
         $this->importObat();
         $this->importBatch();
+        $this->importPasien();
         
         return self::SUCCESS;
     }
@@ -115,6 +125,75 @@ class ImportData extends Command
     }
 
     $this->info("Batch diimpor: $berhasil baris, dilewati: $dilewati");
+}
+
+private function parseTanggal(string $tgl): ?string
+{
+    $tgl = trim($tgl);
+
+    foreach (['d/m/Y', 'Y-m-d', 'd-m-Y'] as $format) {
+        try {
+            $c = Carbon::createFromFormat('!' . $format, $tgl);
+            if ($c && $c->format($format) === $tgl) {
+                return $c->format('Y-m-d');
+            }
+        } catch (\Throwable $e) {
+            // coba format berikutnya
+        }
+    }
+
+    return null;
+}
+
+private function nomorRmBerikutnya(): string
+{
+    $terakhir = Pasien::max('id_pasien') ?? 0;
+
+    return 'RM-' . str_pad($terakhir + 1, 6, '0', STR_PAD_LEFT);
+}
+
+private function importPasien(): void
+{
+    $rows = $this->bacaCsv('pasien.csv');
+    $m = $this->KolomPasien;
+    $berhasil = 0;
+    $ganda = 0;
+    $ditolak = 0;
+
+    foreach ($rows as $r) {
+        $nik = $r[$m['nik']];
+
+        if (! preg_match('/^\d{16}$/', $nik)) {
+            $this->warn("NIK tidak valid, dilewati: $nik");
+            $ditolak++;
+            continue;
+        }
+
+        if (Pasien::where('nik', $nik)->exists()) {
+            $ganda++;
+            continue;
+        }
+
+        $tgl = $this->parseTanggal($r[$m['tgl_lahir']]);
+        if ($tgl === null) {
+            $this->warn("Tanggal lahir tidak dikenali, dilewati: $nik");
+            $ditolak++;
+            continue;
+        }
+
+        $jenis = strtolower($r[$m['jenis_pasien']] ?? 'umum');
+
+        Pasien::create([
+            'no_rm' => $this->nomorRmBerikutnya(),
+            'nik' => $nik,
+            'nama' => mb_convert_case($r[$m['nama']], MB_CASE_TITLE, 'UTF-8'),
+            'tgl_lahir' => $tgl,
+            'jenis_pasien' => in_array($jenis, ['umum', 'bpjs'], true) ? $jenis : 'umum',
+        ]);
+        $berhasil++;
+    }
+
+    $this->info("Pasien diimpor: $berhasil, NIK ganda digabung: $ganda, ditolak: $ditolak");
 }
 
 }

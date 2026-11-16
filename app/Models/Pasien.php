@@ -14,10 +14,10 @@ class Pasien extends Authenticatable
         'no_rm',
         'nik',
         'nama',
-        'tanggal_lahir',
+        'tgl_lahir',
         'jenis_pasien',
         'password',
-        'wajib_ganti_password',
+        'wajib_gpassword',
         'email',
     ];
 
