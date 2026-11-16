@@ -9,6 +9,7 @@ use App\Models\Obat;
 use App\Models\BatchObat;
 use App\Models\Pasien;
 use Carbon\Carbon;
+use App\Services\PusatFarmasiService;
 
 #[Signature('app:import-data')]
 #[Description('')]
@@ -41,6 +42,7 @@ class ImportData extends Command
         $this->importObat();
         $this->importBatch();
         $this->importPasien();
+        $this->isiHargaDariPusatFarmasi();
         
         return self::SUCCESS;
     }
@@ -194,6 +196,16 @@ private function importPasien(): void
     }
 
     $this->info("Pasien diimpor: $berhasil, NIK ganda digabung: $ganda, ditolak: $ditolak");
+}
+
+private function isiHargaDariPusatFarmasi(): void 
+{
+    $hasil = app(PusatFarmasiService::class)->isiHargaKosong();
+
+    if ($hasil === null){
+        $this->warn('Pusat farmasi tidak ada. harga kosong');
+    }
+    $this->info("Harga terisi dari pusat farmasi: $hasil obat");
 }
 
 }
