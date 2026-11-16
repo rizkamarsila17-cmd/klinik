@@ -29,7 +29,7 @@ class Obat extends Model
     public function stokValid(): int
     {
         return (int) $this->batch()
-            ->whereDate('tgl_kedaluwarsa', '>=', now()->toDateString())
+            ->whereDate('tgl_kedaluarsa', '>=', now()->toDateString())
             ->sum('stok_sisa');
     }
 

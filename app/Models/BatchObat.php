@@ -13,7 +13,7 @@ class BatchObat extends Model
     protected $fillable = [
         'id_obat',
         'no_batch',
-        'tgl_kedaluwarsa',
+        'tgl_kadaluarsa',
         'jumlah_masuk',
         'stok_sisa',
         'no_faktur',
@@ -23,7 +23,7 @@ class BatchObat extends Model
     protected function casts(): array
     {
         return [
-            'tgl_kedaluwarsa' => 'date',
+            'tgl_kadaluarsa' => 'date',
             'jumlah_masuk' => 'integer',
             'stok_sisa' => 'integer',
         ];
@@ -49,24 +49,24 @@ class BatchObat extends Model
         return $this->hasMany(StokLog::class, 'id_batch', 'id_batch');
     }
 
-    public function scopeBelumKedaluwarsa(Builder $query): Builder
+    public function scopeBelumKedaluarsa(Builder $query): Builder
     {
-        return $query->whereDate('tgl_kedaluwarsa', '>=', now()->toDateString());
+        return $query->whereDate('tgl_kadaluarsa', '>=', now()->toDateString());
     }
 
     public function scopeUrutFefo(Builder $query): Builder
     {
-        return $query->orderBy('tgl_kedaluwarsa', 'asc')->orderBy('id_batch', 'asc');
+        return $query->orderBy('tgl_kadaluarsa', 'asc')->orderBy('id_batch', 'asc');
     }
 
     public function isKedaluwarsa(): bool
     {
-        return $this->tgl_kedaluwarsa->lt(now()->startOfDay());
+        return $this->tgl_kadaluarsa->lt(now()->startOfDay());
     }
 
     public function hampirKedaluwarsa(int $hari = 30): bool
     {
         return ! $this->isKedaluwarsa()
-            && $this->tgl_kedaluwarsa->lte(now()->addDays($hari)->startOfDay());
+            && $this->tgl_kadaluarsa->lte(now()->addDays($hari)->startOfDay());
     }
 }
