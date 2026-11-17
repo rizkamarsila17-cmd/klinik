@@ -11,7 +11,7 @@
     $user = auth()->user();
     $menu = match ($user->role) {
         'admin'   => [['Akun Staf', route('admin.staf.index')]],
-        'petugas' => [['Antrian', '#'], ['Pasien', '#'], ['Penyerahan Obat', '#'], ['Stok dan Harga', '#']],
+        'petugas' => [['Antrian', route('petugas.antrian.index')], ['Pasien', route('petugas.pasien.index')], ['Penyerahan Obat', '#'], ['Stok dan Harga', '#']],
         'dokter'  => [['Antrian', '#'], ['Riwayat', '#'], ['Laporan', '#']],
         default   => [],
     };

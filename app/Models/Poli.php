@@ -19,4 +19,7 @@ class Poli extends Model
     {
         return $this->hasMany(Kunjungan::class, 'id_poli', 'id_poli');
     }
+    public function getRouteKeyName(){
+        return 'id_poli';
+    }
 }

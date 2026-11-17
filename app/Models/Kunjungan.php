@@ -82,4 +82,8 @@ class Kunjungan extends Model
     {
         return in_array($this->status, self::STATUS_AKTIF, true);
     }
-}
+    public function getRouteKeyName(): string 
+    {
+        return 'id_kunjungan';
+    }
+}   

@@ -1,4 +1,8 @@
-nik,nama,tgl_lahir,jenis_pasien
+nik,nama,tgl_lahir,jenis_kelamin,telepon,alamat,jenis_pasien
+
+
+
+
 3204011203850003,AHMAD FAUZI,12/03/1985,umum
 3204015507840007,siti aminah,1984-07-15,bpjs
 3204010101900012,bUdI sAnToSo,01-01-1990,umum

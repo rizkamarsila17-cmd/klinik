@@ -1,15 +1,15 @@
-@extends('layout.app')
+@extends('layouts.app')
 @section('title', 'Tambah Staf')
 
 @section('content')
-<h1 class="text-3xl font-bold mb-6">TAMBAH STAF</h1>
+<h1 class="text-3xl font-bold mb-6">Tambah Staf</h1>
 
 <form method="POST" action="{{ route('admin.staf.store') }}"
-class="bg-white rounded-2xl border border-slate-200 p-8 max-w-xl1 space-y-5"
+class="bg-white rounded-2xl border border-slate-200 p-8 max-w-x1 space-y-5"
 x-data>
 @csrf 
 
-@if ($errors->anyn())
+@if ($errors->any())
     <div class="bg-red-50 text-red-700 rounded-lg p-3 text-sm">
         @foreach ($errors->all() as $e)<div>{{ $e }}</div>@endforeach
     </div>
@@ -17,7 +17,7 @@ x-data>
 
 <div>
         <label class="block text-sm font-semibold mb-1.5">Nama lengkap</label>
-        <input type="text" name="name" value="{{ old('nama') }}" placeholder="Nama staf" required
+        <input type="text" name="nama" value="{{ old('nama') }}" placeholder="Nama staf" required
                class="w-full border border-slate-300 rounded-xl px-4 py-3">
     </div>
 

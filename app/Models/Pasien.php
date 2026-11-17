@@ -27,8 +27,8 @@ class Pasien extends Authenticatable
     {
         return [
             'password' => 'hashed',
-            'tanggal_lahir' => 'date',
-            'wajib_ganti_password' => 'boolean',
+            'tgl_lahir' => 'date',
+            'wajib_gpassword' => 'boolean',
         ];
     }
 
@@ -40,5 +40,10 @@ class Pasien extends Authenticatable
     public function punyaAkun(): bool
     {
         return $this->password !== null;
+    }
+
+    public function getRouteKeyName(): string 
+    {
+        return 'id_pasien';
     }
 }
