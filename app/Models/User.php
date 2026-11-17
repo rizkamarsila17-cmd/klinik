@@ -52,4 +52,8 @@ class User extends Authenticatable
     {
         return $this->role === 'dokter';
     }
+    public function getRouteKeyName(): string
+    {
+        return 'id_user';
+    }
 }
