@@ -4,7 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-class rResepItem extends Model
+class ResepItem extends Model
 {
     protected $table = 'resep_item';
     protected $primaryKey = 'id_resepitem';
@@ -57,5 +57,10 @@ class rResepItem extends Model
         }
 
         return $this->jumlah * $this->harga_satuan;
+    }
+
+    public function getRouteKeyName(): string 
+    {
+        return 'id_resepitem';
     }
 }

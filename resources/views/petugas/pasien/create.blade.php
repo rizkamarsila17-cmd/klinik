@@ -29,7 +29,7 @@
 
     <div>
         <label class="block text-sm font-semibold mb-1.5">Tanggal lahir</label>
-        <input type="date" name="tgllahir" value="{{ old('tgl_lahir') }}" required
+        <input type="date" name="tgl_lahir" value="{{ old('tgl_lahir') }}" required
                class="w-full border border-slate-300 rounded-xl px-4 py-3">
     </div>
 

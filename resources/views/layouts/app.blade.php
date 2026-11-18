@@ -11,8 +11,8 @@
     $user = auth()->user();
     $menu = match ($user->role) {
         'admin'   => [['Akun Staf', route('admin.staf.index')]],
-        'petugas' => [['Antrian', route('petugas.antrian.index')], ['Pasien', route('petugas.pasien.index')], ['Penyerahan Obat', '#'], ['Stok dan Harga', '#']],
-        'dokter'  => [['Antrian', '#'], ['Riwayat', '#'], ['Laporan', '#']],
+        'petugas' => [['Antrian', route('petugas.antrian.index')], ['Pasien', route('petugas.pasien.index')], ['Penyerahan Obat', route('petugas.penyerahan-obat.index')], ['Stok dan Harga', route('petugas.stok.index')]],
+        'dokter'  => [['Antrian', route('dokter.antrian.index')], ['Riwayat', '#'], ['Laporan', '#']],
         default   => [],
     };
     $label = ucfirst($user->role);
@@ -29,12 +29,24 @@
         </div>
 
         <nav class="space-y-1 flex-1">
-            @foreach ($menu as [$nama, $url])
-                <a href="{{ $url }}"
-                   class="block rounded-xl px-4 py-3 text-[15px] hover:bg-[#1a5650] {{ $loop->first ? 'bg-[#1a5650] font-semibold text-white' : '' }}">
-                    {{ $nama }}
-                </a>
-            @endforeach
+           
+        @foreach ($menu as [$nama, $url])
+            @php
+            $aktif = match ($nama) {
+            'Antrian' => request()->routeIs($user->role . '.antrian.*'),
+            'Pasien' => request()->routeIs('petugas.pasien.*'),
+            'Stok dan Harga' => request()->routeIs('petugas.stok.*'),
+            'Akun Staf' => request()->routeIs('admin.staf.*'),
+            default => false,
+            };
+        @endphp
+
+    <a href="{{ $url }}"
+       class="block rounded-xl px-4 py-3 text-[15px] hover:bg-[#1a5650] {{ $aktif ? 'bg-[#1a5650] font-semibold text-white' : '' }}">
+        {{ $nama }}
+    </a>
+@endforeach
+
         </nav>
 
         <div class="px-2 pb-2">

@@ -37,4 +37,9 @@ class Obat extends Model
     {
         return $this->harga_jual !== null;
     }
+
+    public function getRouteKeyName(): string 
+    {
+        return 'id_obat';
+    }
 }

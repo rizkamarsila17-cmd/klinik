@@ -15,7 +15,7 @@ class AntrianController extends Controller
 {
     public function index(Request $request)
     {
-        $poli = poli::orderBy('nama'->get);
+        $poli = Poli::orderBy('nama')->get();
         $filter = $request->query('poli');
 
         $antrian = Kunjungan::with(['pasien', 'poli'])

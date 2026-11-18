@@ -11,7 +11,6 @@ class Struk extends Model
 
     protected $fillable = [
         'id_kunjungan',
-        'no_struk',
         'total_konsultasi',
         'total_obat',
         'total_bayar',
