@@ -27,7 +27,41 @@ class AntrianController extends Controller
 
             return view('petugas.antrian.index', compact('antrian', 'poli', 'filter'));
     }
-public function store(Request $request, AntrianService $service)
+
+    public function create(Request $request)
+{
+    $q = trim($request->query('q', ''));
+
+    $hasil = Pasien::query()
+        ->when($q !== '', function ($query) use ($q) {
+            $query->where(function ($sub) use ($q) {
+                $sub->where('nama', 'like', "%{$q}%")
+                    ->orWhere('nik', 'like', "%{$q}%")
+                    ->orWhere('no_rm', 'like', "%{$q}%");
+            });
+        })
+        ->when($q === '', function ($query) {
+            $query->whereRaw('1 = 0');
+        })
+        ->orderBy('nama')
+        ->limit(10)
+        ->get();
+
+    $terpilih = $request->filled('pasien')
+        ? Pasien::find($request->query('pasien'))
+        : null;
+
+    $poli = Poli::orderBy('nama')->get();
+
+    return view('petugas.antrian.create', compact(
+        'q',
+        'hasil',
+        'terpilih',
+        'poli'
+    ));
+    }
+
+    public function store(Request $request, AntrianService $service)
     {
         $data = $request->validate([
             'id_pasien' => ['required', 'exists:pasien,id_pasien'],

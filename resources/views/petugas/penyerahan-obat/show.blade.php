@@ -147,4 +147,14 @@
     </div>
 
 </div>
+<form action="{{ route('petugas.penyerahan-obat.serahkan', $kunjungan) }}"
+      method="POST"
+      onsubmit="return confirm('Yakin ingin menyerahkan obat dan menyelesaikan transaksi?')">
+    @csrf
+
+    <button type="submit"
+        class="px-6 py-3 bg-teal-700 text-white rounded-lg hover:bg-teal-800 font-semibold">
+        Serahkan Obat
+    </button>
+</form>
 @endsection

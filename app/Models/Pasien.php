@@ -11,15 +11,18 @@ class Pasien extends Authenticatable
     protected $primaryKey = 'id_pasien';
 
     protected $fillable = [
-        'no_rm',
-        'nik',
-        'nama',
-        'tgl_lahir',
-        'jenis_pasien',
-        'password',
-        'wajib_gpassword',
-        'email',
-    ];
+    'no_rm',
+    'nik',
+    'nama',
+    'tgl_lahir',
+    'jenis_kelamin',
+    'telepon',
+    'alamat',
+    'jenis_pasien',
+    'password',
+    'wajib_gpassword',
+    'email',
+];
 
     protected $hidden = ['password'];
 

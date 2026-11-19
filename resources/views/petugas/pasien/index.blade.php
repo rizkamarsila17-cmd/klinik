@@ -8,6 +8,35 @@
        class="bg-[#0f766e] hover:bg-[#0a5f58] text-white font-semibold rounded-xl px-5 py-3">+ Pasien Baru</a>
 </div>
 
+<div class="bg-white border border-slate-200 rounded-2xl p-5 mb-5">
+    <h2 class="font-bold text-lg mb-2">Import Data Pasien</h2>
+    <p class="text-sm text-slate-500 mb-4">
+        Upload file CSV untuk menambahkan banyak data pasien sekaligus.
+    </p>
+
+    <form method="POST"
+          action="{{ route('petugas.pasien.import') }}"
+          enctype="multipart/form-data"
+          class="flex flex-wrap items-center gap-3">
+        @csrf
+
+        <input type="file"
+               name="file_csv"
+               accept=".csv,.txt"
+               required
+               class="border border-slate-300 rounded-lg p-2 text-sm">
+
+        <button type="submit"
+                class="bg-[#0f766e] hover:bg-[#0a5f58] text-white font-semibold rounded-xl px-5 py-3">
+            Upload CSV
+        </button>
+    </form>
+
+    <p class="text-xs text-slate-500 mt-3">
+        Format kolom: nik, nama, tanggal_lahir, jenis_kelamin, telepon, alamat, jenis_pasien.
+    </p>
+</div>
+
 <form method="GET" class="flex gap-3 mb-5">
     <input type="text" name="q" value="{{ $q }}" placeholder="Cari nama, NIK, atau nomor RM"
            class="flex-1 max-w-xl border border-[#0f766e]/40 rounded-xl px-4 py-3 bg-white">
@@ -19,6 +48,16 @@
 @endif
 @if ($errors->any())
     <div class="bg-red-50 text-red-700 rounded-lg p-3 mb-4 text-sm">{{ $errors->first() }}</div>
+@endif
+
+@if (session('kesalahan_import'))
+    <div class="bg-yellow-50 text-yellow-800 rounded-lg p-3 mb-4 text-sm">
+        <b>Detail data yang dilewati:</b>
+
+        @foreach (session('kesalahan_import') as $kesalahan)
+            <p>{{ $kesalahan }}</p>
+        @endforeach
+    </div>
 @endif
 
 <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">

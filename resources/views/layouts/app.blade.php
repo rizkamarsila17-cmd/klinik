@@ -18,9 +18,9 @@
     $label = ucfirst($user->role);
 @endphp
 
-<div class="flex min-h-screen">
+<div class="flex h-screen overflow-hidden">
     {{-- Sidebar --}}
-    <aside class="w-60 bg-[#0b3b37] text-teal-50 flex flex-col p-4 shrink-0">
+    <aside class="w-60 h-screen bg-[#0b3b37] text-teal-50 flex flex-col p-4 shrink-0">
         <div class="flex items-center gap-3 mb-8 mt-2 px-1">
             <div class="w-10 h-10 bg-white rounded-xl flex items-center justify-center">
                 <svg class="w-6 h-6 text-[#0f766e]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
@@ -62,7 +62,7 @@
     </aside>
 
     {{-- Isi --}}
-    <main class="flex-1 p-10">
+    <main class="flex-1 h-screen overflow-y-auto p-10">
         @yield('content')
     </main>
 </div>

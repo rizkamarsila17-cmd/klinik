@@ -4,10 +4,10 @@ namespace App\Http\Controllers\Dokter;
 
 use App\Http\Controllers\Controller;
 use App\Models\Kunjungan;
-use App\Models\Obar;
+use App\Models\Obat;
 use App\Models\ResepItem;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facedas\DB;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
 class PeriksaController extends Controller

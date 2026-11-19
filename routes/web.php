@@ -47,6 +47,8 @@ Route::middleware('peran:petugas')->prefix('petugas')->name('petugas.')->group(f
     Route::get('/pasien/baru', [PasienController::class, 'create'])->name('pasien.create');
     Route::post('/pasien', [PasienController::class, 'store'])->name('pasien.store');
     Route::post('/pasien/{pasien}/password', [PasienController::class, 'aturPassword'])->name('pasien.password');
+    Route::post('/pasien/import', [PasienController::class, 'importCsv'])
+    ->name('pasien.import');
     
     Route::get('/antrian', [AntrianController::class, 'index'])->name('antrian.index');
     Route::get('/antrian/buat', [AntrianController::class, 'create'])->name('antrian.create');
@@ -68,6 +70,8 @@ Route::middleware('peran:petugas')->prefix('petugas')->name('petugas.')->group(f
     ->name('penyerahan-obat.index');
     Route::get('/penyerahan-obat/{kunjungan}', [PenyerahanObatController::class, 'show'])
     ->name('penyerahan-obat.show');
+    Route::post('/penyerahan-obat/{kunjungan}', [PenyerahanObatController::class, 'serahkan'])
+    ->name('penyerahan-obat.serahkan');
 });
 
 Route::middleware('peran:dokter')->prefix('dokter')->name('dokter.')->group(function () {
