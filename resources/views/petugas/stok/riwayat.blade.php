@@ -1,8 +1,8 @@
 @extends('layouts.app')
-@extends('title', 'Riwayat Stok')
+@section('title', 'Riwayat Stok')
 
 @section('content')
-<div calss="mb-6">
+<div class="mb-6">
     <h1 calss="text-3xl font-bold">Riwayat Stok Obat</h1>
         <p class="text-sm text-slate-500 mt-2">
             Menampilkan catatan stok obat yang masuk dan keluar
@@ -18,7 +18,7 @@
                 <th class="px-6 py-4">Nomor Batch</th>
                 <th class="px-6 py-4">Jenis</th>
                 <th class="px-6 py-4">Jumlah</th>
-                <th class="px-6 py-4">Petigas</th>
+                <th class="px-6 py-4">Petugas</th>
                 <th class="px-6 py-4">Keterangan</th>
             </tr>
         </thead>
@@ -27,7 +27,7 @@
             @forelse ($riwayat as $r)
             <tr class="border-b last:border-0">
                 <td class="px-6 py-4 text-sm">
-                    {{ $r->create_at?->format('d-m-Y H:i') }}
+                    {{ $r->created_at?->format('d-m-Y H:i') }}
                 </td>
                 <td class="px-6 py-4 font-semibold">
                     {{ $r->batch?->obat?->nama ?? '-' }}

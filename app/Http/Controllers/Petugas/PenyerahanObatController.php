@@ -23,19 +23,19 @@ class PenyerahanObatController extends Controller
             ->orderBy('no_urut')
             ->get();
 
-            return view('petugas.penyerahan-obat.index', compact('kunjungan'));
+        return view('petugas.penyerahan-obat.index', compact('kunjungan'));
     }
 
     public function show(Kunjungan $kunjungan)
     {
         if ($kunjungan->status === Kunjungan::SELESAI) {
-        $kunjungan->load(['pasien', 'poli', 'resepItem.obat', 'struk']);
+            $kunjungan->load(['pasien', 'poli', 'resepItem.obat', 'struk']);
 
-        return view('petugas.penyerahan-obat.show', compact('kunjungan'));
+            return view('petugas.penyerahan-obat.show', compact('kunjungan'));
         }
 
         if ($kunjungan->status !== Kunjungan::MENUNGGU_OBAT) {
-             return redirect()
+            return redirect()
                 ->route('petugas.penyerahan-obat.index')
                 ->withErrors(['status' => 'Pasien ini tidak sedang menunggu obat.']);
         }

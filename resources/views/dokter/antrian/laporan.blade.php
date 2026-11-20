@@ -59,7 +59,7 @@
     </div>
 </div>
 
-<div class="bg-white border border-slate-200 raounded-2xl p-6">
+<div class="bg-white border border-slate-200 rounded-2xl p-6">
     <p class="text-slate-500 text-sm font-medium">Total Pendapatan</p>
     <h2 class="text-4xl font-bold text-emerald-600 mt-3">
         Rp {{ number_format($totalPendapatan, 0, ',', '.') }}

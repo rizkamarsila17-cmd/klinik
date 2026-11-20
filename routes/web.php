@@ -72,6 +72,9 @@ Route::middleware('peran:petugas')->prefix('petugas')->name('petugas.')->group(f
     ->name('penyerahan-obat.show');
     Route::post('/penyerahan-obat/{kunjungan}', [PenyerahanObatController::class, 'serahkan'])
     ->name('penyerahan-obat.serahkan');
+
+    Route::post('/stok/isi-harga', [StokController::class, 'isiHargaDariPusatFarmasi'])
+    ->name('stok.isi-harga');
 });
 
 Route::middleware('peran:dokter')->prefix('dokter')->name('dokter.')->group(function () {
@@ -80,7 +83,7 @@ Route::middleware('peran:dokter')->prefix('dokter')->name('dokter.')->group(func
     Route::get('/laporan', [PeriksaController::class, 'laporan'])->name('laporan.index');
     Route::post('/antrian/{kunjungan}/mulai', [PeriksaController::class, 'mulai'])->name('periksa.mulai');
     Route::get('/antrian/{kunjungan}/periksa', [PeriksaController::class, 'form'])->name('periksa.form');
-    Route::post('/antrian/{kunjungan}/resep', [PeriksaController::class, 'tambahObat'])->name('periksa.tambah');
+    Route::post('/anahhntrian/{kunjungan}/resep', [PeriksaController::class, 'tambahObat'])->name('periksa.tambah');
     Route::delete('/antrian/{kunjungan}/resep/{item}', [PeriksaController::class, 'hapusObat'])->name('periksa.hapus');
     Route::post('/antrian/{kunjungan}/selesai', [PeriksaController::class, 'selesai'])->name('periksa.selesai');
 });

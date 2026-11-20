@@ -156,7 +156,7 @@ class PeriksaController extends Controller
     }
 
    public function laporan(Request $request)
-{
+    {
     $data = $request->validate([
         'dari' => ['nullable', 'date'],
         'sampai' => ['nullable', 'date', 'after_or_equal:dari'],

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\BatchObat;
 use App\Models\Obat;
 use App\Models\StokLog;
+use App\Services\PusatFarmasiService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -34,7 +35,7 @@ class StokController extends Controller
     {
         $data = $request->validate([
             'id_obat' => ['required', 'exists:obat,id_obat'],
-           'no_batch' => ['required', 'string', 'max:100', 'unique:b_obat,no_batch'],
+            'no_batch' => ['required', 'string', 'max:100', 'unique:b_obat,no_batch'],
             'tgl_kadaluarsa' => ['required', 'date', 'after_or_equal:today'],
             'jumlah' => ['required', 'integer', 'min:1', 'max:1000000'],
             'no_faktur' => ['nullable', 'string', 'max:100'],
@@ -112,7 +113,7 @@ public function importObat(Request $request)
 
         [$kode, $nama, $satuan, $harga] = $row;
 
-        if (!$kode || !$nama || !$satuan) {
+        if (trim($harga) !== ''&& (!is_numeric($harga) || (int) $harga < 1 )) {
             $gagal++;
             continue;
         }
@@ -176,7 +177,7 @@ public function importBatch(Request $request)
             continue;
         }
 
-        if (!strtotime($tanggal)) {
+        if (!strtotime($tanggal) || $tanggal < now()->toDateDtring()) {
             $gagal++;
             continue;
         }
@@ -228,6 +229,34 @@ public function riwayat()
         ->paginate(10);
 
         return view('petugas.stok.riwayat', compact('riwayat'));
+}
+
+public function isiHargaDariPusatFarmasi(PusatFarmasiService $service)
+{
+    $jumlah = $service->isiHargaKosong();
+
+    if ($jumlah === null) {
+        return back()->with('error', 'Pusat Farmasi tidak dapat dihubungi.');
+    }
+
+    if ($jumlah === 0) {
+        return back()->with('success', 'Tidak ada harga obat kosong yang berhasil diisi.');
+    }
+
+    return back()->with('success', "Berhasil mengisi harga {$jumlah} obat dari Pusat Farmasi.");
+}
+
+public function isiHargaKosong(PusatFarmasiService $pusatFarmasi)
+{
+    $jumlah = $pusatFarmasi->isiHargaKosong();
+
+    if ($jumlah === null) {
+        return redirect()->route('stok.index')
+            ->with('error', 'Pusat Farmasi sedang tidak tersedia.');
+    }
+
+    return redirect()->route('stok.index')
+        ->with('success', "Berhasil mengisi harga {$jumlah} obat.");
 }
 
 }

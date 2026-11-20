@@ -145,18 +145,20 @@
             tidak mengurangi stok dan tidak dihitung dalam total pembayaran.
         </p>
     </div>
+        @if ($kunjungan->status !== \App\Models\Kunjungan::SELESAI)
+            <form action="{{ route('petugas.penyerahan-obat.serahkan', $kunjungan) }}"
+                method="POST"
+                onsubmit="return confirm('Yakin ingin menyerahkan obat dan menyelesaikan transaksi?')"
+                class="mt-5">
+                @csrf
 
-</div>
-<form action="{{ route('petugas.penyerahan-obat.serahkan', $kunjungan) }}"
-      method="POST"
-      onsubmit="return confirm('Yakin ingin menyerahkan obat dan menyelesaikan transaksi?')">
-    @csrf
-
-    <button type="submit"
-        class="px-6 py-3 bg-teal-700 text-white rounded-lg hover:bg-teal-800 font-semibold">
-        Serahkan Obat
-    </button>
-</form>
+                <button type="submit"
+                    class="bg-teal-700 hover:bg-teal-800 text-white font-semibold px-6 py-3 rounded-xl transition">
+                    Serahkan Obat
+                </button>
+            </form>
+        @endif
+    </div>
 
 @if ($kunjungan->status === \App\Models\Kunjungan::SELESAI && $kunjungan->struk)
     <div class="bg-white rounded-2xl border border-slate-200 p-6 mt-6 max-w-5xl">
