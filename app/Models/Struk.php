@@ -10,6 +10,7 @@ class Struk extends Model
     protected $primaryKey = 'id_struk';
 
     protected $fillable = [
+        'no_struk',
         'id_kunjungan',
         'total_konsultasi',
         'total_obat',

@@ -46,7 +46,6 @@
                 <th class="px-6 py-4 font-medium">Pasien</th>
                 <th class="px-6 py-4 font-medium">Poli</th>
                 <th class="px-6 py-4 font-medium">Jenis</th>
-                <th class="px-6 py-4 font-medium">Keluhan</th>
                 <th class="px-6 py-4 font-medium">Status</th>
                 <th class="px-6 py-4"></th>
             </tr>
@@ -62,12 +61,6 @@
 
             <td class="px-6 py-4">
                 {{ strtoupper($k->jenis_pasien) === 'BPJS' ? 'BPJS' : 'Umum' }}
-            </td>
-
-            <td class="px-6 py-4 max-w-xs">
-                <span class="text-sm text-slate-600">
-                    {{ $k->keluhan ?: '-' }}
-                </span>
             </td>
 
             <td class="px-6 py-4">
@@ -90,7 +83,7 @@
         </tr>
     @empty
         <tr>
-            <td colspan="7" class="px-6 py-8 text-center text-slate-500">
+            <td colspan="6" class="px-6 py-8 text-center text-slate-500">
                 Belum ada antrian hari ini.
             </td>
         </tr>

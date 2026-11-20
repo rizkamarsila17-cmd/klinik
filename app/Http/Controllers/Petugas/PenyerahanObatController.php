@@ -138,6 +138,7 @@ class PenyerahanObatController extends Controller
             : (int) $kunjungan->biaya_konsultasi;
 
         Struk::create([
+            'no_struk' => Struk::buatNomor(),
             'id_kunjungan' => $kunjungan->id_kunjungan,
             'total_konsultasi' => $totalKonsultasi,
             'total_obat' => $totalObat,

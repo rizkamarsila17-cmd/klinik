@@ -41,7 +41,7 @@
     </div>
 </form>
 
-<div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6">
     <div class="bg-white border border-slate-200 rounded-2xl p-6">
         <p class="text-slate-500 text-sm font-medium">Total Pemeriksaan Selesai</p>
         <h2 class="text-4xl font-bold text-[#0f766e] mt-3">
@@ -57,6 +57,14 @@
         </h2>
         <p class="text-sm text-slate-400 mt-2">Pasien unik yang telah diperiksa</p>
     </div>
+</div>
+
+<div class="bg-white border border-slate-200 raounded-2xl p-6">
+    <p class="text-slate-500 text-sm font-medium">Total Pendapatan</p>
+    <h2 class="text-4xl font-bold text-emerald-600 mt-3">
+        Rp {{ number_format($totalPendapatan, 0, ',', '.') }}
+    </h2>
+    <p class="text-sm text-slate-400 mt-2">Total pendapatan dari semua transaksi</p>
 </div>
 
 <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden mb-6">

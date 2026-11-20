@@ -67,26 +67,25 @@
             </div>
         </div>
 
-        <div>
-            <label class="block text-sm font-semibold mb-1.5">Keluhan Pasien</label>
-                <textarea name="keluhan"
-                    rows="3"
-                    placeholder="Contoh: Sakit gigi sebelah kiri sejak 3 hari lalu..."
-                    class="w-full border border-slate-300 rounded-xl px-4 py-3 focus:border-teal-700 focus:ring-teal-700"
-                >{{ old('keluhan') }}</textarea>
-        </div>
-
         @if ($terpilih)
-    <div>
-        <label class="block text-sm font-semibold mb-1.5">Jenis pasien</label>
-        <div class="border border-slate-300 rounded-xl px-4 py-3 bg-slate-50">
-            <span class="font-medium">
-                {{ $terpilih->jenis_pasien === 'bpjs' ? 'BPJS' : 'Umum' }}
-            </span>
-            <span class="text-sm text-slate-500 ml-1">(otomatis dari data pasien)</span>
+        <div>
+            <label class="block text-sm font-semibold mb-1.5">Jenis Pasien</label>
+
+            <div class="grid grid-cols-2 gap-3">
+                <label class="border border-slate-300 rounded-xl px-4 py-3 flex items-center gap-2 has-[:checked]:border-[#0f766e] has-[:checked]:bg-teal-50">
+                    <input type="radio" name="jenis_pasien" value="umum"
+                        @checked(old('jenis_pasien', 'umum') == 'umum')>
+                        Umum
+                </label>
+
+                <label class="border border-slate-300 rounded-xl px-4 py-3 flex items-center gap-2 has-[:checked]:border-[#0f766e] has-[:checked]:bg-teal-50">
+                    <input type="radio" name="jenis_pasien" value="bpjs"
+                        @checked(old('jenis_pasien') == 'bpjs')>
+                        BPJS
+                    </label>
+            </div>
         </div>
-    </div>
-@endif
+        @endif
         <div class="border-t pt-4 flex justify-between items-center">
             <span class="text-slate-600">Biaya konsultasi</span>
             <span id="biaya" class="text-xl font-bold">Rp 0</span>
@@ -104,10 +103,9 @@
 
     function hitung() {
         const poli = document.querySelector('input[name=id_poli]:checked');
-        const pasien = document.getElementById('pasien-terpilih');
-        const jenis = pasien ? pasien.dataset.jenis : null;
+        const jenis = document.querySelector('input[name=jenis_pasien]:checked');
 
-        const biaya = (poli && jenis === 'umum')
+        const biaya = (poli && jenis && jenis.value === 'umum')
             ? parseInt(poli.dataset.biaya)
             : 0;
 
@@ -116,6 +114,9 @@
 
     document.querySelectorAll('input[name=id_poli]').forEach(e => {
         e.addEventListener('change', hitung);
+    });
+    document.querySelectorAll('input[name=jenis_pasien]').forEach(e => {
+    e.addEventListener('change', hitung);
     });
 
     hitung();

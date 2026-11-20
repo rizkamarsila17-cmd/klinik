@@ -163,6 +163,9 @@
         <div class="text-center mb-6">
             <h2 class="text-2xl font-bold">Struk Pembayaran</h2>
             <p class="text-slate-500">Transaksi berhasil diselesaikan</p>
+            <p class="text-sm font-semibold text-teal-700 mt-2">
+                No. struk: {{ $kunjungan->struk->no_struk }}
+            </p>
         </div>
 
         <div class="border-b pb-4 mb-4 grid grid-cols-1 md:grid-cols-2 gap-4">

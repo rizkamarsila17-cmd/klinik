@@ -144,7 +144,7 @@ class PeriksaController extends Controller
     public function riwayat()
     {
         $riwayat = Kunjungan::with(['pasien', 'poli', 'resepItem.obat'])
-            ->where('id_poli', auth()->user()->id_user)
+            ->where('id_poli', auth()->user()->id_poli)
             ->whereIn('status', [
                 Kunjungan::MENUNGGU_OBAT,
                 Kunjungan::SELESAI,
@@ -180,6 +180,10 @@ class PeriksaController extends Controller
         ->distinct('id_pasien')
         ->count('id_pasien');
 
+    $totalPendapatan = (clone $query)
+        ->join('struk', 'kunjungan.id_kunjungan', '=', 'struk.id_kunjungan')
+        ->sum('struk.total_bayar');
+
     $perHari = (clone $query)
         ->selectRaw('tanggal, COUNT(*) as jumlah')
         ->groupBy('tanggal')
@@ -197,6 +201,7 @@ class PeriksaController extends Controller
     return view('dokter.antrian.laporan', compact(
         'totalPemeriksaan',
         'totalPasien',
+        'totalPendapatan',
         'perHari',
         'diagnosis',
         'data'

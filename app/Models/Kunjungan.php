@@ -31,7 +31,6 @@ class Kunjungan extends Model
         'jenis_pasien',
         'status',
         'diagnosis',
-        'keluhan',
         'biaya_konsultasi',
     ];
 
