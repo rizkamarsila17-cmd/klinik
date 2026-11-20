@@ -76,6 +76,8 @@ Route::middleware('peran:petugas')->prefix('petugas')->name('petugas.')->group(f
 
 Route::middleware('peran:dokter')->prefix('dokter')->name('dokter.')->group(function () {
     Route::get('/antrian', [PeriksaController::class, 'index'])->name('antrian.index');
+    Route::get('/riwayat', [PeriksaController::class, 'riwayat'])->name('riwayat.index');
+    Route::get('/laporan', [PeriksaController::class, 'laporan'])->name('laporan.index');
     Route::post('/antrian/{kunjungan}/mulai', [PeriksaController::class, 'mulai'])->name('periksa.mulai');
     Route::get('/antrian/{kunjungan}/periksa', [PeriksaController::class, 'form'])->name('periksa.form');
     Route::post('/antrian/{kunjungan}/resep', [PeriksaController::class, 'tambahObat'])->name('periksa.tambah');

@@ -46,34 +46,56 @@
                 <th class="px-6 py-4 font-medium">Pasien</th>
                 <th class="px-6 py-4 font-medium">Poli</th>
                 <th class="px-6 py-4 font-medium">Jenis</th>
+                <th class="px-6 py-4 font-medium">Keluhan</th>
                 <th class="px-6 py-4 font-medium">Status</th>
                 <th class="px-6 py-4"></th>
             </tr>
         </thead>
         <tbody>
-        @forelse ($antrian as $k)
-            <tr class="border-b last:border-0">
-                <td class="px-6 py-4 font-bold">{{ $k->no_antrian }}</td>
-                <td class="px-6 py-4 font-semibold">{{ $k->pasien->nama }}</td>
-                <td class="px-6 py-4">{{ $k->poli->nama }}</td>
-                <td class="px-6 py-4">{{ strtoupper($k->jenis_pasien) === 'BPJS' ? 'BPJS' : 'Umum' }}</td>
-                <td class="px-6 py-4">
-                    <span class="text-xs font-semibold rounded-full px-3 py-1 {{ $badge[$k->status] }}">{{ $teks[$k->status] }}</span>
-                </td>
-                <td class="px-6 py-4 text-right">
-                    @if ($k->status === 'menunggu')
-                        <form method="POST" action="{{ route('petugas.antrian.batal', $k) }}"
-                              onsubmit="return confirm('Batalkan antrian {{ $k->no_antrian }}?')">
-                            @csrf
-                            <button class="border border-red-400 text-red-700 font-semibold rounded-lg px-4 py-2 text-sm">Batalkan</button>
-                        </form>
-                    @endif
-                </td>
-            </tr>
-        @empty
-            <tr><td colspan="6" class="px-6 py-8 text-center text-slate-500">Belum ada antrian hari ini.</td></tr>
-        @endforelse
-        </tbody>
+    @forelse ($antrian as $k)
+        <tr class="border-b last:border-0">
+            <td class="px-6 py-4 font-bold">{{ $k->no_antrian }}</td>
+
+            <td class="px-6 py-4 font-semibold">{{ $k->pasien->nama }}</td>
+
+            <td class="px-6 py-4">{{ $k->poli->nama }}</td>
+
+            <td class="px-6 py-4">
+                {{ strtoupper($k->jenis_pasien) === 'BPJS' ? 'BPJS' : 'Umum' }}
+            </td>
+
+            <td class="px-6 py-4 max-w-xs">
+                <span class="text-sm text-slate-600">
+                    {{ $k->keluhan ?: '-' }}
+                </span>
+            </td>
+
+            <td class="px-6 py-4">
+                <span class="text-xs font-semibold rounded-full px-3 py-1 {{ $badge[$k->status] }}">
+                    {{ $teks[$k->status] }}
+                </span>
+            </td>
+
+            <td class="px-6 py-4 text-right">
+                @if ($k->status === 'menunggu')
+                    <form method="POST" action="{{ route('petugas.antrian.batal', $k) }}"
+                        onsubmit="return confirm('Batalkan antrian {{ $k->no_antrian }}?')">
+                        @csrf
+                        <button class="border border-red-400 text-red-700 font-semibold rounded-lg px-4 py-2 text-sm">
+                            Batalkan
+                        </button>
+                    </form>
+                @endif
+            </td>
+        </tr>
+    @empty
+        <tr>
+            <td colspan="7" class="px-6 py-8 text-center text-slate-500">
+                Belum ada antrian hari ini.
+            </td>
+        </tr>
+    @endforelse
+</tbody>
     </table>
 </div>
 @endsection

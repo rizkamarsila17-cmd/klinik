@@ -43,7 +43,7 @@
                 </td>
                 <td class="px-6 py-4">{{ $k->resepItem->count() }} item</td>
                 <td class="px-6 py-4">
-                    <a href="{{ route('petugas.penyerahan-obat-show', $k) }}"
+                    <a href="{{ route('petugas.penyerahan-obat.show', $k) }}"
                        class="bg-[#0f766e] hover:bg-[#0a5f58] text-white font-semibold rounded-lg px-4 py-2 text-sm">
                         Periksa Resep
                     </a>

@@ -12,7 +12,7 @@
     $menu = match ($user->role) {
         'admin'   => [['Akun Staf', route('admin.staf.index')]],
         'petugas' => [['Antrian', route('petugas.antrian.index')], ['Pasien', route('petugas.pasien.index')], ['Penyerahan Obat', route('petugas.penyerahan-obat.index')], ['Stok dan Harga', route('petugas.stok.index')]],
-        'dokter'  => [['Antrian', route('dokter.antrian.index')], ['Riwayat', '#'], ['Laporan', '#']],
+        'dokter'  => [['Antrian', route('dokter.antrian.index')], ['Riwayat', route('dokter.riwayat.index')], ['Laporan', route('dokter.laporan.index')]],
         default   => [],
     };
     $label = ucfirst($user->role);
@@ -34,6 +34,8 @@
             @php
             $aktif = match ($nama) {
             'Antrian' => request()->routeIs($user->role . '.antrian.*'),
+            'Riwayat' => request()->routeIs('dokter.riwayat.*'),
+            'laporan' => request()->routeIs('dokter.laporan.*'),
             'Pasien' => request()->routeIs('petugas.pasien.*'),
             'Stok dan Harga' => request()->routeIs('petugas.stok.*'),
             'Akun Staf' => request()->routeIs('admin.staf.*'),
@@ -62,7 +64,7 @@
     </aside>
 
     {{-- Isi --}}
-    <main class="flex-1 h-screen overflow-y-auto p-10">
+    <main class="flex-1 min-w-0 h-screen overflow-y-auto p-10">
         @yield('content')
     </main>
 </div>

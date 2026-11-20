@@ -10,13 +10,13 @@ use Illuminate\Validation\ValidationException;
 
 class AntrianService
 {
-    public function buat(Pasien $pasien, Poli $poli, string $jenis): Kunjungan
+    public function buat(Pasien $pasien, Poli $poli, string $jenis, ?string $keluhan = null): Kunjungan
     {
         if (! in_array($jenis, ['umum', 'bpjs'], true)) {
             throw ValidationException::withMessages(['jenis_pasien' => 'Jenis pasien tidak valid.']);
         }
 
-        return DB::transaction(function () use ($pasien, $poli, $jenis) {
+        return DB::transaction(function () use ($pasien, $poli, $jenis, $keluhan) {
             //agar 2 permintaan tidak valid
 
             Pasien::where('id_pasien', $pasien->id_pasien)->lockForUpdate()->first();
@@ -48,6 +48,7 @@ class AntrianService
                 'no_urut' => $noUrut,
                 'no_antrian' => $poli->kode . '-' . str_pad($noUrut, 3, '0', STR_PAD_LEFT),
                 'jenis_pasien' => $jenis,
+                'keluhan' => $keluhan,
                 'status' => Kunjungan::MENUNGGU,
                 'biaya_konsultasi' => $jenis === 'bpjs' ? 0 : $poli->biaya_konsultasi,
             ]);

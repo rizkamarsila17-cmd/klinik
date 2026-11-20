@@ -66,18 +66,21 @@ class AntrianController extends Controller
         $data = $request->validate([
             'id_pasien' => ['required', 'exists:pasien,id_pasien'],
             'id_poli' => ['required', 'exists:poli,id_poli'],
-            'jenis_pasien' => ['required', Rule::in(['umum', 'bpjs'])],
+            'keluhan' => ['nullable', 'string', 'max:5000'],
         ], [
             'id_pasien.required' => 'Pilih pasien terlebih dahulu.',
             'id_poli.required' => 'Poli belum dipilih.',
             'jenis_pasien.required' => 'Jenis pasien belum dipilih.',
         ]);
 
-        $kunjungan = $service->buat(
-            Pasien::findOrFail($data['id_pasien']),
-            Poli::findOrFail($data['id_poli']),
-            $data['jenis_pasien']
-        );
+    $pasien = Pasien::findOrFail($data['id_pasien']);
+
+    $kunjungan = $service->buat(
+        $pasien,
+        Poli::findOrFail($data['id_poli']),
+        $pasien['jenis_pasien'],
+        $data['keluhan'] ?? null
+    );
 
         return redirect()->route('petugas.antrian.tiket', $kunjungan);
     }

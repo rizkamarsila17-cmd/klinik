@@ -157,4 +157,63 @@
         Serahkan Obat
     </button>
 </form>
+
+@if ($kunjungan->status === \App\Models\Kunjungan::SELESAI && $kunjungan->struk)
+    <div class="bg-white rounded-2xl border border-slate-200 p-6 mt-6 max-w-5xl">
+        <div class="text-center mb-6">
+            <h2 class="text-2xl font-bold">Struk Pembayaran</h2>
+            <p class="text-slate-500">Transaksi berhasil diselesaikan</p>
+        </div>
+
+        <div class="border-b pb-4 mb-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+                <p class="text-sm text-slate-500">Nama Pasien</p>
+                <p class="font-semibold">{{ $kunjungan->pasien->nama }}</p>
+            </div>
+            <div>
+                <p class="text-sm text-slate-500">No. Rekam Medis</p>
+                <p class="font-semibold">{{ $kunjungan->pasien->no_RM }}</p>
+            </div>
+            <div>
+                <p class="text-sm text-slate-500">No. Antrian</p>
+                <p class="font-semibold">{{ $kunjungan->no_antrian }}</p>
+            </div>
+            <div>
+                <p class="text-sm text-slate-500">Poli</p>
+                <p class="font-semibold">{{ $kunjungan->poli->nama ?? '-' }}</p>
+            </div>
+            <div>
+                <p class="text-sm text-slate-500">Tanggal</p>
+                <p class="font-semibold">{{ $kunjungan->tanggal }}</p>
+            </div>
+            <div>
+                <p class="text-sm text-slate-500">Jenis Pasien</p>
+                <p class="font-semibold">{{ strtoupper($kunjungan->jenis_pasien) }}</p>
+            </div>
+        </div>
+
+        <div class="space-y-3">
+            <div class="flex justify-between">
+                <span>Biaya Konsultasi</span>
+                <span>Rp {{ number_format($kunjungan->struk->total_konsultasi, 0, ',', '.') }}</span>
+            </div>
+            <div class="flex justify-between">
+                <span>Biaya Obat</span>
+                <span>Rp {{ number_format($kunjungan->struk->total_obat, 0, ',', '.') }}</span>
+            </div>
+            <div class="flex justify-between border-t pt-4 text-lg font-bold">
+                <span>Total Pembayaran</span>
+                <span>Rp {{ number_format($kunjungan->struk->total_bayar, 0, ',', '.') }}</span>
+            </div>
+        </div>
+
+        <div class="flex justify-end mt-6">
+            <button onclick="window.print()"
+                class="px-6 py-3 bg-teal-700 text-white rounded-lg hover:bg-teal-800 font-semibold">
+                Cetak Struk
+            </button>
+        </div>
+    </div>
+@endif
+
 @endsection

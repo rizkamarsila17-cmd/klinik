@@ -28,9 +28,16 @@ class PenyerahanObatController extends Controller
 
     public function show(Kunjungan $kunjungan)
     {
-        if ($kunjungan->status !== Kunjungan::MENUNGGU_OBAT){
-            return redirect()->route('petugas.penyerahan-obat.index')
-            ->withErrors(['status' => 'pasien ini tidak sedang menunggu obat']);
+        if ($kunjungan->status === Kunjungan::SELESAI) {
+        $kunjungan->load(['pasien', 'poli', 'resepItem.obat', 'struk']);
+
+        return view('petugas.penyerahan-obat.show', compact('kunjungan'));
+        }
+
+        if ($kunjungan->status !== Kunjungan::MENUNGGU_OBAT) {
+             return redirect()
+                ->route('petugas.penyerahan-obat.index')
+                ->withErrors(['status' => 'Pasien ini tidak sedang menunggu obat.']);
         }
 
         $kunjungan->load(['pasien', 'poli', 'resepItem.obat']);
@@ -43,11 +50,11 @@ class PenyerahanObatController extends Controller
             : 0;
         }
 
-        return view('petugas.penyerahan-obatudh.show', compact('kunjungan'));
+        return view('petugas.penyerahan-obat.show', compact('kunjungan'));
     }
 
     public function serahkan(Kunjungan $kunjungan)
-{
+    {
     DB::transaction(function () use ($kunjungan) {
 
         $kunjungan = Kunjungan::where('id_kunjungan', $kunjungan->id_kunjungan)
@@ -143,7 +150,7 @@ class PenyerahanObatController extends Controller
     });
 
     return redirect()
-        ->route('petugas.penyerahan-obat.index')
-        ->with('sukses', 'Obat berhasil diserahkan dan transaksi selesai.');
+    ->route('petugas.penyerahan-obat.show', $kunjungan->id_kunjungan)
+    ->with('sukses', 'Obat berhasil diserahkan dan transaksi selesai.');
     }
 }

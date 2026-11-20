@@ -140,4 +140,66 @@ class PeriksaController extends Controller
             ]);
         }
     }
+
+    public function riwayat()
+    {
+        $riwayat = Kunjungan::with(['pasien', 'poli', 'resepItem.obat'])
+            ->where('id_poli', auth()->user()->id_user)
+            ->whereIn('status', [
+                Kunjungan::MENUNGGU_OBAT,
+                Kunjungan::SELESAI,
+            ])
+            ->latest()
+            ->paginate(10);
+
+            return view('dokter.antrian.riwayat', compact('riwayat'));
+    }
+
+   public function laporan(Request $request)
+{
+    $data = $request->validate([
+        'dari' => ['nullable', 'date'],
+        'sampai' => ['nullable', 'date', 'after_or_equal:dari'],
+    ]);
+
+    $query = Kunjungan::query()
+        ->where('id_dokter', auth()->user()->id_user)
+        ->where('status', Kunjungan::SELESAI);
+
+    if (!empty($data['dari'])) {
+        $query->whereDate('tanggal', '>=', $data['dari']);
+    }
+
+    if (!empty($data['sampai'])) {
+        $query->whereDate('tanggal', '<=', $data['sampai']);
+    }
+
+    $totalPemeriksaan = (clone $query)->count();
+
+    $totalPasien = (clone $query)
+        ->distinct('id_pasien')
+        ->count('id_pasien');
+
+    $perHari = (clone $query)
+        ->selectRaw('tanggal, COUNT(*) as jumlah')
+        ->groupBy('tanggal')
+        ->orderBy('tanggal')
+        ->get();
+
+    $diagnosis = (clone $query)
+        ->whereNotNull('diagnosis')
+        ->where('diagnosis', '!=', '')
+        ->selectRaw('diagnosis, COUNT(*) as jumlah')
+        ->groupBy('diagnosis')
+        ->orderByDesc('jumlah')
+        ->get();
+
+    return view('dokter.antrian.laporan', compact(
+        'totalPemeriksaan',
+        'totalPasien',
+        'perHari',
+        'diagnosis',
+        'data'
+    ));
+}
 }

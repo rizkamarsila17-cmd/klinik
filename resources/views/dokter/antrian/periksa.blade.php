@@ -19,6 +19,14 @@
 
     <div class="bg-white rounded-2xl border border-slate-200 p-8 space-y-6">
 
+        {{-- Keluhan Pasien --}}
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-4">
+            <label class="block font-bold text-amber-800 mb-2">Keluhan Pasien</label>
+            <p class="text-slate-700 whitespace-pre-line">
+                {{ $kunjungan->keluhan ?: 'Pasien tidak mengisi keluhan saat pendaftaran.' }}
+            </p>
+        </div>
+
         {{-- Diagnosis: ikut terkirim bersma form Selesai --}}
         <div>
             <label class="block font-bold mb-2">Diagnosis</label>
