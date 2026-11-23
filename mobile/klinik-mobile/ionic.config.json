@@ -1,0 +1,7 @@
+{
+  "name": "klinik-mobile",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "react-vite"
+}

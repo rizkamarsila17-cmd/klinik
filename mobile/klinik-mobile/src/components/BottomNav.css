@@ -1,0 +1,57 @@
+
+.bottom-nav-footer {
+  font-family: 'Montserrat', sans-serif;
+  background: #ffffff;
+  box-shadow: 0 -4px 15px rgba(11, 59, 54, 0.05);
+  border-top: 1px solid #edf1ef;
+  z-index: 100;
+}
+
+.bottom-nav-toolbar {
+  --background: #ffffff;
+  --border-color: transparent;
+  --min-height: 64px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 5px 6px calc(5px + env(safe-area-inset-bottom));
+}
+
+.bottom-nav-toolbar ion-button {
+  --color: #94a3b8;
+  --background: transparent;
+  --background-activated: #e8efed;
+  --box-shadow: none;
+  --padding-start: 0;
+  --padding-end: 0;
+  flex: 1;
+  margin: 0;
+  height: 54px;
+  text-transform: none;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+}
+
+.bottom-nav-toolbar .nav-active {
+  --color: #0b3b36;
+  font-weight: 700;
+}
+
+.nav-content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.nav-content ion-icon {
+  font-size: 21px;
+}
+
+.nav-content span {
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.2;
+}
