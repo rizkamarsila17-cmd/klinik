@@ -25,3 +25,14 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+# Mobile dependencies
+mobile/klinik-mobile/node_modules/
+
+# Android generated files
+mobile/klinik-mobile/android/.gradle/
+mobile/klinik-mobile/android/app/build/
+mobile/klinik-mobile/android/local.properties
+
+# Local database files
+database/*.sqlite
+database/*.sqlite3

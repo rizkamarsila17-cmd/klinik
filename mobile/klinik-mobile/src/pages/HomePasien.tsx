@@ -17,6 +17,7 @@ import BottomNav from '../components/BottomNav';
 import AntrianPasien from './AntrianPasien';
 import RiwayatPasien from './RiwayatPasien';
 import ProfilPasien from './ProfilPasien';
+import LihatAntrianPasien from './LihatAntrianPasien';
 
 import './HomePasien.css';
 
@@ -148,12 +149,7 @@ const HomePasien: React.FC = () => {
           ) : activeTab === 'ambil' ? (
             <AntrianPasien />
           ) : activeTab === 'lihat' ? (
-            <div className="pasien-menu-card">
-              <div className="pasien-menu-text">
-                <h3>Lihat Antrian</h3>
-                <p>Halaman pemantauan antrian pasien.</p>
-              </div>
-            </div>
+            <LihatAntrianPasien />
           ) : (
             <RiwayatPasien />
           )}

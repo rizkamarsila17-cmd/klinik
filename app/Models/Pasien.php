@@ -7,6 +7,8 @@ use Laravel\Sanctum\HasApiTokens;
 
 class Pasien extends Authenticatable
 {
+    use HasApiTokens;
+
     protected $table = 'pasien';
     protected $primaryKey = 'id_pasien';
 
